@@ -2,7 +2,7 @@
 name: stm32-firmware
 description: Use when writing, building, flashing, debugging or testing STM32 (Cortex-M) firmware - UART/RS-485 via DMA, SPI ADC readback, DAC writes, timer-driven control loops, settings in internal flash, watchdogs, faults.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # STM32 firmware
@@ -38,6 +38,16 @@ and say so in the hand-off.
 - Bring-up order: clocks, GPIO safe states, debug output, timer tick, UART, ADC, DAC, control, flash, watchdog last.
 - Outputs power up in a defined safe state, and the fault path returns outputs to it.
 
+## Deterministic period loops
+When the job is a hard period (data-ready or timer-owned loop, bounded work, measurable
+jitter), also follow [embedded-deterministic-firmware](../embedded-deterministic-firmware/SKILL.md).
+That skill is cross-MCU: register-level transfers with cycle-counter timeouts, static
+allocation, cooperating Wheel and gated Aux machines, integer Q-format math, and
+high-water-mark proof. This skill stays the STM32 toolchain, flash, and peripheral
+recipe book. On the period path, if the two disagree, the deterministic skill wins;
+say so in the hand-off.
+
+
 ## Pattern index (each has a reference section)
 | Need | Pattern | Reference |
 |---|---|---|
@@ -48,6 +58,9 @@ and say so in the hand-off.
 | Control | Timer tick, block average, PID with anti-windup, float on FPU parts | [adc-dac-control.md](references/adc-dac-control.md) |
 | Settings | Reserved flash page(s), magic+version+CRC records, append, write on change, defaults | [flash-settings.md](references/flash-settings.md) |
 | Supervision | IWDG fed from a health check, optional WWDG, reset-cause log, fault handlers | [watchdog-faults.md](references/watchdog-faults.md) |
+| Hard period loop | Cooperative Wheel, cycle-counter budgets, no heap on the hot path | [embedded-deterministic-firmware](../embedded-deterministic-firmware/SKILL.md) |
+| HAL handles | `State == RESET` before `HAL_PPP_Init` so `MspInit` runs; one owner per handle | [hal-handle-model.md](references/hal-handle-model.md) |
+| H7 tick and analog switches | `SysTick_Handler` must call `HAL_IncTick`; reload tick after PLL; Pxy / Pxy_C switches | [h7-pin-and-tick-pitfalls.md](references/h7-pin-and-tick-pitfalls.md) |
 
 ## Flash write rules (summary; details and sources in flash-settings.md)
 - Erased flash reads as all ones. Program only into erased locations, in the part's program granularity

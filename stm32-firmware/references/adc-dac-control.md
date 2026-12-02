@@ -68,7 +68,8 @@ static inline void dac_update(uint32_t code) {
 - Gain updates arrive asynchronously (protocol): stage them in a shadow structure and swap at a loop boundary.
 
 **Fixed-point vs float**
-- Cores with a single-precision FPU (for example Cortex-M4F, M33 with FPU, M7) make `float` cheap: use `float`, never `double`, and use `f` literal suffixes. The FPU must be enabled at startup (CMSIS `SystemInit` does it when the build defines the FPU macros) and the build must use matching `-mfpu`/`-mfloat-abi` flags consistently for all objects.
+- On a **hard period loop** (see [embedded-deterministic-firmware](../../embedded-deterministic-firmware/SKILL.md)), prefer integer Q-format even on an FPU core, so worst-case time does not depend on denormals or `libm`. Use saturating 64-bit intermediates and document each field's shift.
+- For **softer** control loops on cores with a single-precision FPU (for example Cortex-M4F, M33 with FPU, M7), `float` is acceptable: use `float`, never `double`, and use `f` literal suffixes. The FPU must be enabled at startup (CMSIS `SystemInit` does it when the build defines the FPU macros) and the build must use matching `-mfpu`/`-mfloat-abi` flags consistently for all objects.
 - Cores without FPU: fixed-point (Q-format) with explicit scaling, saturating arithmetic, and 64-bit intermediates for gain products. Document each variable's Q format.
 - Pick one and keep the interface types consistent; conversions at module edges only.
 - Float equality is not a "changed" test for stored gains; compare bit patterns or integer-scaled values (see flash-settings.md).
