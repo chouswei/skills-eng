@@ -2,7 +2,7 @@
 name: pico-firmware
 description: Use when building, flashing, debugging or testing Raspberry Pi Pico firmware (RP2040, RP2350) with the C/C++ SDK - CMake setup, UF2/picotool/SWD flashing, PIO, dual-core, DMA, flash storage, watchdog.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Pico firmware (RP2040 and RP2350)
@@ -53,6 +53,12 @@ A constant with no source is a bug; see [references/datasheet-lookup.md](referen
 - Persistent data: dedicated sector(s) beyond the binary (`__flash_binary_end`), record with magic/version/CRC, write only when changed.
 - Watchdog fed from a health-checked supervisor, never from a timer IRQ.
 - Pure logic lives in HAL-free modules so a host compiler can test it.
+- For a hard periodic loop (bounded work, no heap on the hot path, cycle-counter
+  budgets, Wheel plus gated command machine, integer math), also follow
+  [embedded-deterministic-firmware](../embedded-deterministic-firmware/SKILL.md).
+  That skill is cross-MCU; this one stays the Pico SDK, PIO, dual-core and
+  flash recipe book. On the period path, if the two disagree, the deterministic
+  skill wins; say so in the hand-off.
 
 ## Verification stance
 - Check SDK behaviour in the SDK headers/docs of the pinned version; check chip behaviour in the datasheet; check board facts in the board datasheet.
