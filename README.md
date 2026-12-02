@@ -1,1 +1,25 @@
 # skills-eng
+
+Engineering tooling skills: Graphify code maps, Rust (vendored rust-skills) and build hygiene, GitHub Actions cost hygiene, using Cursor, Overleaf Free Cloud MCP, UM30 microscope driver.
+
+Agent Skills for Cursor and Claude Code. Each folder holds one skill (`<name>/SKILL.md`).
+
+## Install
+
+Symlink a skill folder into `~/.cursor/skills/` and/or `~/.claude/skills/`, or use a project-level `.cursor/skills/` or `.claude/skills/` folder. Do not clone this repo over an existing skills folder.
+
+## Skills (9)
+
+- `github-actions-cost-hygiene`
+- `graphify`
+- `overleaf-free-cloud-olcli-mcp`
+- `pico-firmware`
+- `rust-build-hygiene`
+- `rust-skills`
+- `stm32-firmware`
+- `um30-microscope`
+- `using-cursor`
+
+## Licence
+
+Apache-2.0 (see `LICENSE`). Vendored folders keep their own upstream licence files, which govern those folders.
