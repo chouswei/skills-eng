@@ -1,5 +1,5 @@
 ---
-name: Overleaf Free Cloud + olcli MCP
+name: overleaf-free-cloud-olcli-mcp
 description: >-
   Use when wiring, refreshing, or operating Overleaf Free Cloud from
   Cursor/agents via @aloth/olcli (cookie MCP) — list/pull/push/compile, not
