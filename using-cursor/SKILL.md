@@ -6,7 +6,7 @@ description: >-
   where skills live.
 metadata:
   pattern: pipeline
-  version: '1.0.1'
+  version: '1.0.2'
 ---
 # Using Cursor (skill set map)
 
@@ -30,10 +30,13 @@ Type `/` in Agent chat. High-value ones:
 
 ## Defaults for this user (house)
 - User Rules SSOT: account Settings -> Rules (synced). For bots: paste/dump + hash only -- `references/user-rules-mirror.md`. Local `~/.cursor/rules/*.mdc` and paste `.txt` are staging/backup only.
-- Pack skills often live under `cursor-user-skills` / `~/.cursor/skills/`. workflow skills (sand-workflow) are separate from pack skills unless copied into Cursor dirs.
+- Pack skills come from the split skill repos, linked into `~/.cursor/skills/` by the team installer script. workflow skills (sand-workflow) are separate from pack skills unless copied into Cursor dirs.
 - Model for a spawned agent, including cloud agents: it comes from the team role map, the owner's User Rules in account Settings -> Rules, or the owner's words in that turn; this skill sets no model.
 
 ## Pairing
 - Authoring LLM-consumed skill prose -> pack `skill-creator` / `prompt-writing-discipline`
 - Publishing via skill.fish -> pack `skillfish`
 - SSOT code lock reviews -> ssot-lock-gap-review (the `ssot-lock-gap-review` skill, if installed)
+
+## History
+- 1.0.2 (2026-12-10): pack skills now come from the split skill repos, not the retired pack.
