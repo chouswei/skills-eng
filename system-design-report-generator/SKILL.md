@@ -8,7 +8,7 @@ description: >-
 metadata:
   pattern: pipeline
   domain: mbse-outputs
-  version: "2.7"
+  version: "2.7.1"
   pairs_with:
     - project-output-article
     - sysml-outputs
@@ -74,7 +74,7 @@ Internal tracker copy stays in `AGENT-CONTEXT.md` / `AGENTS.md` -- not in custom
 
 ### B — Maintain one section (incremental)
 
-1. `pin_map` on touched model cues (`kind` / `name` / `requirementId`) with `session=<catalog from AGENT-CONTEXT.md>`. leftover `query_warm` named leftover.
+1. `pin_map` on touched model cues (`kind` / `name` / `requirementId`) with `session=<catalog from AGENT-CONTEXT.md>`.
 2. Hub → pick **one** `llm_toc.file`.
 3. Patch section from model; **sysml-outputs** for that file's diagrams.
 4. MemNet: update/add `@CLM` + EDGs for changed claims only.
@@ -199,5 +199,6 @@ echo "✓ HTML, LaTeX, and optionally PDF exported"
 - [section-template.md](assets/section-template.md)
 
 ## History
+- 2.7.1 (2026-12-14): dropped the removed legacy alias note from maintain step B1 (MemNet #332); the read is `pin_map`.
 - 2.7 (2026-12-09): customer names and authors moved out to the private lane pack; the gate table stays generic. project-specific example names made generic. (lane wall)
 - 2.7 (2026-12-10): moved from the generic pack, 2026-12-10; tracker, inventory and private-path names made generic for the public pack.
