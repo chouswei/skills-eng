@@ -20,7 +20,7 @@ pipeline_steps:
   3. Retrieve (+ relation closure)
      - Call `engineering-practices-retriever` via `python tools/engineering-practices-retriever.py "<query>" -n 7`, or keyword-filter references/core-engineering-practices.md. Emit JSON only: {"query": "string", "retrieved": ["string"], "expanded_via_relations": ["id"], "rank_note": "string"}. **retrieved**: lines or parsed **id:** values from corpus; **expanded_via_relations**: at most **5** ids, **1-hop** only from top retrieved hits (see references/core-engineering-practices.md).
   4. Review / iterate
-     - Emit JSON only: {"pass": true|false, "cycles_used": 0-3, "method_check": true|false, "delta": "string"}. Max 3 revision cycles total for step 4; if method_check true, main agent may run `scientific-method-first-principles` once before final pass.
+     - Emit JSON only: {"pass": true|false, "cycles_used": 0-3, "method_check": true|false, "delta": "string"}. Max 3 revision cycles total for step 4; if method_check true, main agent may run `invention-along-principles` once before final pass.
   5. Final output
      - Strict template from assets/engineering-practices-output-template.md only.
 
@@ -47,7 +47,7 @@ Run **pipeline_steps**; do not skip step 3 when retrieval matters.
 
 **Step 3 tool:** `python tools/engineering-practices-retriever.py "<query>"` or ADK `engineering-practices-retriever`.
 
-**Pairing:** `scientific-method-first-principles` when step 4 sets `method_check: true`; `skill-reviewer` then `skill-creator` when promoting practices to a repo skill (see below).
+**Pairing:** `invention-along-principles` when step 4 sets `method_check: true`; `skill-reviewer` then `skill-creator` when promoting practices to a repo skill (see below).
 
 ## Export: practices -> new skill
 
