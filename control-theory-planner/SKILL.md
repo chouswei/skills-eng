@@ -40,4 +40,4 @@ Run **pipeline_steps**.
 
 **Step 2 tool:** `python tools/control-principles-retriever.py "<query>"` or ADK `control-principles-retriever`.
 
-**Pairing:** [optimization-planner](../optimization-planner/SKILL.md) for constrained control; `scientific-method-first-principles` when measurement design is unclear.
+**Pairing:** [optimization-planner](../optimization-planner/SKILL.md) for constrained control; `invention-along-principles` when measurement design is unclear.
